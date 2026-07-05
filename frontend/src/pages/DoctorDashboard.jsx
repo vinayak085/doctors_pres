@@ -24,7 +24,7 @@ const DoctorDashboard = () => {
 
   const fetchConsultations = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/consultations/doctor');
+      const res = await axios.get('https://doctors-pres.onrender.com/api/consultations/doctor');
       setConsultations(res.data);
     } catch (err) {
       console.error(err);
@@ -40,7 +40,7 @@ const DoctorDashboard = () => {
 
   const getProfilePicUrl = (path) => {
     if (!path) return null;
-    return `http://localhost:5000${path}`;
+    return `https://doctors-pres.onrender.com${path}`;
   };
 
   // Open modal to Write a new prescription
@@ -59,7 +59,7 @@ const DoctorDashboard = () => {
     setModalLoading(true);
     setModalError('');
     try {
-      const res = await axios.get(`http://localhost:5000/api/prescriptions/consultation/${consult._id}`);
+      const res = await axios.get(`https://doctors-pres.onrender.com/api/prescriptions/consultation/${consult._id}`);
       if (res.data) {
         setPrescriptionConsult(consult);
         setCareToBeTaken(res.data.careToBeTaken);
@@ -78,9 +78,9 @@ const DoctorDashboard = () => {
 
   const handleOpenPDF = async (consultId) => {
     try {
-      const res = await axios.get(`http://localhost:5000/api/prescriptions/consultation/${consultId}`);
+      const res = await axios.get(`https://doctors-pres.onrender.com/api/prescriptions/consultation/${consultId}`);
       if (res.data && res.data.pdfUrl) {
-        window.open(`http://localhost:5000${res.data.pdfUrl}`, '_blank');
+        window.open(`https://doctors-pres.onrender.com${res.data.pdfUrl}`, '_blank');
       }
     } catch (err) {
       console.error(err);
@@ -102,14 +102,14 @@ const DoctorDashboard = () => {
     try {
       if (isEditing) {
         // Edit existing
-        await axios.put(`http://localhost:5000/api/prescriptions/${editingPrescriptionId}`, {
+        await axios.put(`https://doctors-pres.onrender.com/api/prescriptions/${editingPrescriptionId}`, {
           careToBeTaken,
           medicines
         });
         alert('Prescription updated and PDF regenerated successfully!');
       } else {
         // Create new
-        await axios.post('http://localhost:5000/api/prescriptions', {
+        await axios.post('https://doctors-pres.onrender.com/api/prescriptions', {
           consultationId: prescriptionConsult._id,
           careToBeTaken,
           medicines

@@ -22,7 +22,7 @@ const ConsultationForm = () => {
   useEffect(() => {
     const fetchDoctor = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/doctors/${doctorId}`);
+        const res = await axios.get(`https://doctors-pres.onrender.com/api/doctors/${doctorId}`);
         setDoctor(res.data);
       } catch (err) {
         console.error('Error fetching doctor details:', err);
@@ -80,7 +80,7 @@ const ConsultationForm = () => {
         transactionId
       };
 
-      await axios.post('http://localhost:5000/api/consultations', payload);
+      await axios.post('https://doctors-pres.onrender.com/api/consultations', payload);
       alert('Consultation request submitted successfully!');
       navigate('/patient/dashboard');
     } catch (err) {

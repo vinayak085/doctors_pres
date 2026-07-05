@@ -17,7 +17,7 @@ const PatientDashboard = () => {
   useEffect(() => {
     const fetchDoctors = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/doctors');
+        const res = await axios.get('https://doctors-pres.onrender.com/api/doctors');
         setDoctors(res.data);
       } catch (err) {
         console.error('Error fetching doctors:', err);
@@ -28,7 +28,7 @@ const PatientDashboard = () => {
 
     const fetchConsultations = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/consultations/patient');
+        const res = await axios.get('https://doctors-pres.onrender.com/api/consultations/patient');
         setConsultations(res.data);
       } catch (err) {
         console.error('Error fetching consultations:', err);
@@ -44,10 +44,10 @@ const PatientDashboard = () => {
   const handleDownloadPrescription = async (consultationId) => {
     setDownloadingId(consultationId);
     try {
-      const res = await axios.get(`http://localhost:5000/api/prescriptions/consultation/${consultationId}`);
+      const res = await axios.get(`https://doctors-pres.onrender.com/api/prescriptions/consultation/${consultationId}`);
       if (res.data && res.data.pdfUrl) {
         // Open PDF in new tab
-        window.open(`http://localhost:5000${res.data.pdfUrl}`, '_blank');
+        window.open(`https://doctors-pres.onrender.com${res.data.pdfUrl}`, '_blank');
       } else {
         alert('Prescription document not ready yet.');
       }
@@ -61,7 +61,7 @@ const PatientDashboard = () => {
 
   const getProfilePicUrl = (path) => {
     if (!path) return null;
-    return `http://localhost:5000${path}`;
+    return `https://doctors-pres.onrender.com${path}`;
   };
 
   const filteredDoctors = doctors.filter((doc) => {

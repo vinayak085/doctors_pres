@@ -14,7 +14,7 @@ const Navbar = () => {
 
   const getProfilePicUrl = (path) => {
     if (!path) return null;
-    return `http://localhost:5000${path}`;
+    return `https://doctors-pres.onrender.com${path}`;
   };
 
   return (
